@@ -1,0 +1,798 @@
+
+/* =====================================
+   BLUEPEAK - SERVICES PAGE
+   ===================================== */
+
+/* GLOBAL RESET */
+
+* {
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+
+/* =====================================
+   1. SERVICES HERO BANNER
+   ===================================== */
+
+.services-hero {
+    width: 100%;
+    height: 288px;
+    margin: 0 0 65px;
+    padding: 20px;
+
+    background:
+        linear-gradient(
+            rgba(10, 20, 38, 0.60),
+            rgba(10, 20, 38, 0.60)
+        ),
+        url("../images/services-banner.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.services-hero-content {
+    width: 100%;
+    max-width: 1200px;
+}
+
+.services-hero h1 {
+    color: #ffb000;
+    font-size: 48px;
+    margin: 0 0 24px;
+    font-weight: 700;
+}
+
+.services-hero p {
+    color: #fff;
+    font-size: 21px;
+    line-height: 1.5;
+    margin: 0;
+}
+
+
+/* =====================================
+   2. SERVICES MAIN CONTAINER
+   ===================================== */
+
+.services-list {
+    width: 100%;
+    padding: 0 20px 80px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    gap: 60px;
+}
+
+
+/* =====================================
+   3. SERVICE ROW
+   FIGMA DIMENSIONS
+   ===================================== */
+
+.service-row {
+    width: 100%;
+    max-width: 1277px;
+    min-height: 443px;
+
+    display: grid;
+    grid-template-columns: minmax(0, 534fr) minmax(0, 650fr);
+
+    column-gap: 93px;
+    align-items: center;
+
+    margin: 0 auto;
+}
+
+/* Individual Figma widths */
+
+.service-row.commercial {
+    max-width: 1277px;
+}
+
+.service-row.maintenance {
+    max-width: 1249px;
+}
+
+.service-row.interior {
+    max-width: 1269px;
+}
+
+.service-row.renovation {
+    max-width: 1249px;
+}
+
+.service-row.architectural {
+    max-width: 1269px;
+}
+
+
+/* =====================================
+   4. SERVICE CONTENT
+   ===================================== */
+
+.service-content {
+    width: 100%;
+    min-width: 0;
+}
+
+.service-content h2 {
+    font-size: 30px;
+    font-weight: 700;
+    color: #111;
+    margin: 0 0 30px;
+}
+
+.service-content h3 {
+    font-size: 20px;
+    font-weight: 600;
+    color: #111;
+    margin: 20px 0;
+}
+
+.service-content p {
+    font-size: 18px;
+    line-height: 1.8;
+    color: #222;
+    margin: 25px 0;
+}
+
+
+/* SERVICE OFFER LIST */
+
+.service-content ul {
+    padding-left: 25px;
+    margin: 25px 0 30px;
+    list-style: none;
+}
+
+.service-content li {
+    font-size: 17px;
+    line-height: 1.85;
+    position: relative;
+    color: #222;
+}
+
+.service-content li::before {
+    content: "";
+    position: absolute;
+
+    left: -25px;
+    top: 11px;
+
+    width: 12px;
+    height: 12px;
+
+    background: #f5a000;
+    border-radius: 50%;
+}
+
+
+/* =====================================
+   5. SERVICE IMAGES
+   ===================================== */
+
+.service-image {
+    width: 100%;
+    height: 443px;
+
+    position: relative;
+    overflow: hidden;
+
+    border-radius: 15px;
+}
+
+.service-image img {
+    width: 100%;
+    height: 100%;
+
+    display: block;
+    object-fit: cover;
+
+    animation: imageFocus 4s ease-in-out infinite alternate;
+}
+
+/* WHITE ANIMATED FRAME */
+
+.service-image::after {
+    content: "";
+
+    position: absolute;
+    top: 5%;
+    left: 4%;
+
+    width: 92%;
+    height: 90%;
+
+    border: 3px solid rgba(255, 255, 255, 0.9);
+
+    box-sizing: border-box;
+    pointer-events: none;
+
+    animation: frameMove 4s ease-in-out infinite alternate;
+}
+
+
+/* FRAME ANIMATION */
+
+@keyframes frameMove {
+    0% {
+        transform: scale(0.96);
+        opacity: 0.5;
+    }
+
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+
+/* IMAGE BLUR TO CLEAR ANIMATION */
+
+@keyframes imageFocus {
+    0% {
+        filter: blur(1px);
+    }
+
+    100% {
+        filter: blur(0);
+    }
+}
+
+
+/* =====================================
+   6. ALTERNATE IMAGE AND CONTENT
+   ===================================== */
+
+/* Default:
+   Content LEFT
+   Image RIGHT
+*/
+
+.service-row .service-content {
+    grid-column: 1;
+    grid-row: 1;
+}
+
+.service-row .service-image {
+    grid-column: 2;
+    grid-row: 1;
+}
+
+/* Reverse:
+   Image LEFT
+   Content RIGHT
+*/
+
+.service-row.reverse .service-image {
+    grid-column: 1;
+    grid-row: 1;
+}
+
+.service-row.reverse .service-content {
+    grid-column: 2;
+    grid-row: 1;
+}
+
+
+/* =====================================
+   7. SERVICE BUTTONS
+   ===================================== */
+
+.service-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 20px;
+
+    padding: 5px 10px 5px 30px;
+
+    min-width: 280px;
+    min-height: 58px;
+
+    border: 5px solid #f5a000;
+    border-radius: 50px;
+
+    background: #fff;
+    color: #111;
+
+    font-size: 18px;
+    text-decoration: none;
+
+    transition: 0.3s ease;
+}
+
+.service-btn:hover {
+    background: #fff5df;
+}
+
+.service-btn span {
+    width: 40px;
+    height: 40px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #f5a000;
+    color: white;
+
+    border-radius: 50%;
+    font-size: 28px;
+}
+
+
+/* =====================================
+   8. TABLET RESPONSIVE
+   ===================================== */
+
+@media (max-width: 1024px) {
+
+    .service-row {
+        column-gap: 35px;
+        grid-template-columns: 1fr 1.1fr;
+    }
+
+    .service-content h2 {
+        font-size: 26px;
+    }
+
+    .service-image {
+        height: 380px;
+    }
+
+}
+
+
+/* =====================================
+   9. MOBILE RESPONSIVE
+   ===================================== */
+
+@media (max-width: 768px) {
+
+    .services-hero {
+        height: 250px;
+        margin-bottom: 40px;
+    }
+
+    .services-hero h1 {
+        font-size: 30px;
+    }
+
+    .services-hero p {
+        font-size: 15px;
+    }
+
+    .services-list {
+        padding: 0 20px 40px;
+        gap: 50px;
+    }
+
+    .service-row {
+        width: 100%;
+        min-height: auto;
+
+        display: flex;
+        flex-direction: column;
+        gap: 25px;
+    }
+
+    /* Image first on mobile */
+
+    .service-row .service-image,
+    .service-row.reverse .service-image {
+        order: 1;
+        width: 100%;
+        height: 300px;
+    }
+
+    .service-row .service-content,
+    .service-row.reverse .service-content {
+        order: 2;
+        width: 100%;
+    }
+
+    .service-content h2 {
+        font-size: 24px;
+        margin-bottom: 20px;
+    }
+
+    .service-content h3 {
+        font-size: 18px;
+    }
+
+    .service-content p {
+        font-size: 16px;
+        line-height: 1.7;
+    }
+
+    .service-content li {
+        font-size: 15px;
+    }
+
+    .service-btn {
+        min-width: 240px;
+        font-size: 16px;
+    }
+}
+
+
+/* =====================================
+   10. SMALL MOBILE
+   ===================================== */
+
+@media (max-width: 480px) {
+
+    .services-hero {
+        height: 220px;
+    }
+
+    .services-hero h1 {
+        font-size: 25px;
+    }
+
+    .services-hero p {
+        font-size: 14px;
+    }
+
+    .service-image {
+        height: 240px !important;
+    }
+
+    .service-content h2 {
+        font-size: 22px;
+    }
+
+}
+.service-row .service-content {
+    grid-column: 1;
+    grid-row: 1;
+}
+
+.service-row .service-image {
+    grid-column: 2;
+    grid-row: 1;
+}
+
+.service-row.reverse .service-image {
+    grid-column: 1;
+    grid-row: 1;
+}
+
+.service-row.reverse .service-content {
+    grid-column: 2;
+    grid-row: 1;
+}
+
+/* Image hover animation container */
+
+.service-image {
+    position: relative;
+    overflow: hidden;
+    border-radius: 15px;
+    cursor: pointer;
+}
+
+/* Image hover effect */
+
+.service-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: filter 0.5s ease, transform 0.5s ease;
+}
+
+/* Animated white rectangle */
+
+.service-image::after {
+    content: "";
+    position: absolute;
+    inset: 5%;
+
+    pointer-events: none;
+
+    background:
+        linear-gradient(white, white) top left / 0 3px no-repeat,
+        linear-gradient(white, white) top right / 3px 0 no-repeat,
+        linear-gradient(white, white) bottom right / 0 3px no-repeat,
+        linear-gradient(white, white) bottom left / 3px 0 no-repeat;
+
+    transition:
+        background-size 0.35s ease;
+}
+
+/* Mouse enters image */
+
+.service-image:hover::after {
+    background-size:
+        100% 3px,
+        3px 100%,
+        100% 3px,
+        3px 100%;
+}
+
+/* Slight image blur on hover */
+
+.service-image:hover img {
+    filter: blur(1px);
+    transform: scale(1.02);
+}
+
+
+
+/* FINAL CALL TO ACTION SECTION */
+
+.final-cta {
+    width: 100%;
+    height: 486px;
+    position: relative;
+    overflow: hidden;
+    margin: 60px 0 0;
+    
+    background:
+        linear-gradient(
+            rgba(10, 22, 45, 0.62),
+            rgba(10, 22, 45, 0.62)
+        ),
+        url("/static/images/hero2.png");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+/* CONTENT */
+
+.final-cta-content {
+    position: relative;
+    z-index: 2;
+    width: 90%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding-bottom: 45px;
+}
+
+.final-cta .final-cta-content h2 {
+    color: #ffad00 !important;
+    font-size: 38px;
+    font-weight: 700;
+    margin-bottom: 25px;
+}
+
+.final-cta .final-cta-content p {
+    color: #ffffff !important;
+    font-size: 20px;
+    line-height: 1.6;
+    margin-bottom: 30px;
+}
+
+/* BUTTON */
+
+.cta-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    background: #f5a400;
+    padding: 7px 12px 7px 8px;
+    border-radius: 40px;
+    text-decoration: none;
+    min-width: 400px;
+}
+
+.cta-button span:first-child {
+    background: #ffffff;
+    color: #111111;
+    padding: 12px 25px;
+    border-radius: 30px;
+    font-size: 19px;
+}
+
+.cta-button .arrow {
+    color: #ffffff;
+    font-size: 28px;
+    padding: 0 8px;
+}
+
+/* FEATURES */
+
+.cta-features {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 40px;
+    margin-top: 35px;
+}
+
+.cta-features span {
+    color: #ffffff !important;
+    font-size: 19px;
+}
+
+/* CURVED NAVY BOTTOM */
+
+.final-cta::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 145px;
+    background: #293858;
+    clip-path: polygon(
+        0 0,
+        50% 100%,
+        100% 0,
+        100% 100%,
+        0 100%
+    );
+    z-index: 1;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 768px) {
+
+    .final-cta {
+        height: 480px;
+        background-position: center;
+    }
+
+    .final-cta-content {
+        width: 94%;
+        padding-bottom: 35px;
+    }
+
+    .final-cta .final-cta-content h2 {
+        font-size: 27px;
+    }
+
+    .final-cta .final-cta-content p {
+        font-size: 15px;
+    }
+
+    .cta-button {
+        min-width: 0;
+        width: auto;
+    }
+
+    .cta-button span:first-child {
+        font-size: 14px;
+        padding: 10px 15px;
+    }
+
+    .cta-features {
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .cta-features span {
+        font-size: 13px;
+    }
+
+    .final-cta::after {
+        height: 90px;
+    }
+}
+
+/* FINAL CTA TEXT COLOR FIX */
+
+.final-cta .final-cta-content h2 {
+    color: #FFB000 !important;
+}
+
+.final-cta .final-cta-content p {
+    color: #FFFFFF !important;
+}
+
+/* Feature text white */
+
+.final-cta .cta-features {
+    margin-top: 38px;
+    position: relative;
+    z-index: 3;
+}
+
+.final-cta .cta-features span {
+    color: #FFFFFF !important;
+    font-size: 19px;
+    font-weight: 400;
+}
+
+/* Keep orange feature dots */
+
+.final-cta .cta-features span::first-letter {
+    color: #F5A400;
+}
+
+/* White space below CTA */
+
+.final-cta {
+    margin-bottom: 35px;
+}
+
+/* Make sure bottom area is white */
+
+body {
+    background-color: #FFFFFF;
+}
+
+/* CTA FEATURE TEXT AND SPACING FIX */
+
+.final-cta .cta-features {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 45px;
+
+    margin-top: 45px;
+    position: relative;
+    z-index: 5;
+}
+
+.final-cta .cta-features span {
+    color: #FFFFFF !important;
+    font-size: 19px;
+    font-weight: 400;
+    white-space: nowrap;
+}
+
+/* Orange dots */
+.final-cta .cta-features span::first-letter {
+    color: #FFA500;
+}
+/* FINAL CTA FEATURES - FIX */
+
+.final-cta .cta-features {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 45px;
+
+    margin-top: 45px;
+    position: relative;
+    z-index: 5;
+}
+
+.final-cta .cta-features span {
+    color: #FFFFFF !important;
+    font-size: 19px;
+    font-weight: 400;
+    white-space: nowrap;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .final-cta .cta-features {
+        flex-wrap: wrap;
+        gap: 15px;
+        margin-top: 30px;
+    }
+
+    .final-cta .cta-features span {
+        color: #FFFFFF !important;
+        font-size: 14px;
+    }
+}

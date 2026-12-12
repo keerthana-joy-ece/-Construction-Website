@@ -1,0 +1,113 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>BluePeak Infra & Constructions</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="{% static 'home/css/style.css' %}">
+</head>
+
+<body>
+
+    <!-- NAVIGATION BAR -->
+    <header class="navbar">
+
+        <div class="logo">
+            BLUE<span>PEAK</span>
+            <small>INFRA & CONSTRUCTIONS</small>
+        </div>
+
+        <nav>
+            <a class="active" href="#">Home</a>
+            <a href="#services">Services</a>
+            <a href="#projects">Projects</a>
+            <a href="#about">About</a>
+            <a href="#contact">Contact</a>
+        </nav>
+
+        <a href="#consultation" class="consult-btn">
+            Free Consultation <span>›</span>
+        </a>
+
+    </header>
+
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <h1>
+                Build Your Future with
+                <span>Confidence</span>
+            </h1>
+
+            <p>
+                Premium construction materials with guaranteed
+                quality checks, price protection, and 24/7
+                project tracking.
+            </p>
+
+        </div>
+
+
+        <!-- CONSULTATION FORM -->
+        <div class="consultation-box" id="consultation">
+
+            <h2>Talk to Our Expert</h2>
+
+            <form>
+
+                <input
+                    type="text"
+                    placeholder="Name"
+                    required
+                >
+
+                <input
+                    type="tel"
+                    placeholder="🇮🇳 +91- Phone Number"
+                    pattern="[0-9]{10}"
+                    required
+                >
+
+                <label>Project Type</label>
+
+                <select required>
+                    <option value="">Select type</option>
+                    <option>Residential Construction</option>
+                    <option>Commercial Construction</option>
+                    <option>Renovation</option>
+                    <option>Interior Designing</option>
+                </select>
+
+                <label>Location</label>
+
+                <select required>
+                    <option value="">Select Location</option>
+                    <option>Chennai</option>
+                    <option>Coimbatore</option>
+                    <option>Bangalore</option>
+                    <option>Hyderabad</option>
+                </select>
+
+                <button type="submit">
+                    Book Free Consultation <span>›</span>
+                </button>
+
+            </form>
+
+        </div>
+
+    </section>
+
+</body>
+</html>

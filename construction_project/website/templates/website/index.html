@@ -1,0 +1,811 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blue Peak Infra & Constructions</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <header class="navbar">
+        <div class="logo">
+            <img src="{% static 'images/bluepeak-logo.png' %}"
+                 alt="Blue Peak Infra & Constructions">
+        </div>
+
+        <nav>
+             <a href="{% url 'home' %}">Home</a>
+            <a href="{% url 'services' %}">Services</a>
+              <a href="{% url 'projects' %}">Projects</a>
+             <a href="{% url 'about' %}">About</a>
+            <a href="{% url 'contact' %}">Contact</a>
+        </nav>
+
+        <a href="#consultation" class="consult-btn">
+    <span>Free Consultation</span>
+    <i>›</i>
+</a>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-slider">
+    <div class="hero-slide active"></div>
+</div>
+
+        <div class="hero-overlay"></div>
+
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1>
+                    Build Your Future with
+                    <span>Confidence</span>
+                </h1>
+
+                <p>
+                    Premium construction materials, quality checks,
+                    price protection and 24/7 project tracking.
+                </p>
+            </div>
+
+            <div class="consultation-form" id="consultation">
+                <h2>Talk to Our Expert</h2>
+                
+{% if messages %}
+    {% for message in messages %}
+        <p class="booking-message">{{ message }}</p>
+    {% endfor %}
+{% endif %}
+    
+<form method="POST" action="{% url 'book_consultation' %}">
+    {% csrf_token %}
+
+    <input type="text" name="name" placeholder="Name" required>
+
+    <input
+        type="tel"
+        name="phone"
+        placeholder="+91- Phone Number"
+        pattern="[0-9]{10}"
+        maxlength="10"
+        required
+    >
+
+    <label for="project-type">Project Type</label>
+    <select id="project-type" name="project_type" required>
+        <option value="">Select type</option>
+        <option value="Residential">Residential</option>
+        <option value="Commercial">Commercial</option>
+        <option value="Renovation">Renovation</option>
+        <option value="Interior">Interior</option>
+    </select>
+
+    <label for="location">Location</label>
+    <select id="location" name="location" required>
+        <option value="">Select location</option>
+        <option value="Chennai">Chennai</option>
+        <option value="Bangalore">Bangalore</option>
+        <option value="Hyderabad">Hyderabad</option>
+        <option value="Mumbai">Mumbai</option>
+        <option value="Delhi NCR">Delhi NCR</option>
+        <option value="Other Cities">Other Cities</option>
+    </select>
+
+    <button type="submit" class="consultation-btn">
+        <span class="consultation-btn-text">
+            Book Free Consultation
+        </span>
+        <span class="consultation-btn-arrow">›</span>
+    </button>
+</form>
+-
+  </div>
+        </div>
+    </section>
+
+    
+    <div class="chatbot-footer">
+          
+
+            </div>
+        </div>
+    </section>
+
+<!-- OUR SERVICES SECTION -->
+<section class="services-section" id="services">
+
+    <h2>Our Services</h2>
+
+    <div class="services-container">
+
+        <div class="service-card">
+            <div class="service-image">
+                <img src="{% static 'images/c1.png' %}" alt="Residential Construction">
+                <a href="#" class="view-details">
+                    <span>View Details</span><i>›</i>
+                </a>
+            </div>
+            <h3>Residential Construction</h3>
+            <p>Custom-built homes with quality materials and timely delivery.</p>
+        </div>
+
+        <div class="service-card">
+            <div class="service-image">
+                <img src="{% static 'images/c2.png' %}" alt="Commercial Construction">
+                <a href="#" class="view-details">
+                    <span>View Details</span><i>›</i>
+                </a>
+            </div>
+            <h3>Commercial Construction</h3>
+            <p>Modern and durable spaces designed for business growth.</p>
+        </div>
+
+        <div class="service-card">
+            <div class="service-image">
+                <img src="{% static 'images/c3.png' %}" alt="Maintenance Services">
+                <a href="#" class="view-details">
+                    <span>View Details</span><i>›</i>
+                </a>
+            </div>
+            <h3>Maintenance Services</h3>
+            <p>Complete repair and upkeep solutions for your property.</p>
+        </div>
+
+        <div class="service-card">
+            <div class="service-image">
+                <img src="{% static 'images/c4.png' %}" alt="Interior Planning">
+                <a href="#" class="view-details">
+                    <span>View Details</span><i>›</i>
+                </a>
+            </div>
+            <h3>Interior Planning &amp; Designing</h3>
+            <p>Smart, stylish interiors tailored to your lifestyle.</p>
+        </div>
+
+        <div class="service-card">
+            <div class="service-image">
+                <img src="{% static 'images/c5.png' %}" alt="Renovation">
+                <a href="#" class="view-details">
+                    <span>View Details</span><i>›</i>
+                </a>
+            </div>
+            <h3>Renovation &amp; Remodeling</h3>
+            <p>Upgrade old spaces into modern, functional designs.</p>
+        </div>
+
+        <div class="service-card">
+            <div class="service-image">
+                <img src="{% static 'images/c6.png' %}" alt="Architectural Plans">
+                <a href="#" class="view-details">
+                    <span>View Details</span><i>›</i>
+                </a>
+            </div>
+            <h3>Architectural Plans</h3>
+            <p>Accurate blueprints and approval-ready designs.</p>
+        </div>
+
+    </div>
+</section>
+<!-- Trusted Clients Section -->
+<section class="trusted-section">
+    <div class="trusted-icon">
+        🤝
+    </div>
+
+    <div class="trusted-content">
+        <h2>Trusted by 500+ Happy Clients Across India</h2>
+
+        <p>
+            From independent homes to large commercial projects, we have successfully
+            delivered spaces that stand strong and inspire confidence.
+        </p>
+    </div>
+</section>
+
+
+<!-- Why Choose Us Section -->
+<section class="why-choose-section">
+
+    <h2>Why Choose Us</h2>
+    <p class="why-subtitle">
+        Comprehensive solutions designed for modern construction projects
+    </p>
+
+    <div class="why-grid">
+
+        <div class="why-card">
+            <div class="why-icon">♢</div>
+            <h3>Guaranteed Price Protection</h3>
+            <p>No hidden costs. No surprises. Transparent and detailed quotations before project start.</p>
+        </div>
+
+        <div class="why-card">
+            <div class="why-icon">✓</div>
+            <h3>440+ Quality Checks</h3>
+            <p>Every stage of construction undergoes strict quality inspection.</p>
+        </div>
+
+        <div class="why-card">
+            <div class="why-icon">◷</div>
+            <h3>Timely Delivery</h3>
+            <p>We follow structured planning and milestone tracking to ensure on-time completion.</p>
+        </div>
+
+        <div class="why-card">
+            <div class="why-icon">▤</div>
+            <h3>Payment in Stages</h3>
+            <p>Pay in flexible construction-linked stages for financial convenience.</p>
+        </div>
+
+        <div class="why-card">
+            <div class="why-icon">◉</div>
+            <h3>24/7 Real-Time Tracking</h3>
+            <p>Monitor your project progress digitally from anywhere.</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- VIRTUAL REALITY EXPERIENCE SECTION -->
+
+<section class="vr-section">
+
+    <div class="vr-overlay"></div>
+
+    <div class="vr-container">
+
+        <!-- LEFT CONTENT -->
+
+        <div class="vr-content">
+
+            <h2>
+                Experience Your Project in Virtual Reality
+            </h2>
+
+            <p class="vr-description">
+                Walk through your construction project before it's built.
+                Our VR technology lets you visualize every detail,
+                make changes in real-time, and ensure everything
+                meets your expectations.
+            </p>
+
+            <ul class="vr-features">
+                <li>Immersive 3D visualization</li>
+                <li>Real-time modifications</li>
+                <li>Multi-user collaboration</li>
+                <li>Cost-saving insights</li>
+            </ul>
+
+            <a href="#consultation" class="vr-button">
+                <span>Book Free Consultation</span>
+                <i>›</i>
+            </a>
+
+        </div>
+
+        <!-- RIGHT IMAGE -->
+
+        <div class="vr-visual">
+
+            <div class="vr-image-card">
+                <img
+                    src="{% static 'images/hero3.png' %}"
+                    alt="Modern Apartment Project">
+            </div>
+
+            <!-- ACTIVE PROJECTS -->
+
+            <div class="vr-badge active-badge">
+                <span>Active Projects</span>
+                <strong>1,247</strong>
+            </div>
+
+            <!-- SATISFACTION RATE -->
+
+            <div class="vr-badge satisfaction-badge">
+                <span>Satisfaction rate</span>
+                <strong>98%</strong>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- HOW IT WORKS SECTION -->
+
+<section class="how-section">
+
+    <div class="how-header">
+        <h2>How It Works</h2>
+        <p>A streamlined process designed for efficiency and transparency</p>
+    </div>
+
+    <div class="how-timeline">
+
+        <!-- STEP 1 -->
+        <div class="how-row">
+
+            <div class="how-media">
+                <img src="{% static 'images/w1.png' %}" alt="Technical Consultation">
+            </div>
+
+            <div class="how-number">1</div>
+
+            <div class="how-content">
+                <h3>Technical Consultation</h3>
+                <p>
+                    Share your vision for your dream home with our experienced
+                    architects. Leveraging advanced technology and extensive
+                    design and construction expertise, we provide tailored
+                    solutions that meet your specific requirements and budget,
+                    transforming your vision into a reality.
+                </p>
+            </div>
+
+        </div>
+
+        <!-- STEP 2 -->
+        <div class="how-row reverse">
+
+            <div class="how-media">
+                <img src="{% static 'images/w2.png' %}" alt="Booking and Confirmation">
+            </div>
+
+            <div class="how-number">2</div>
+
+            <div class="how-content">
+                <h3>Booking</h3>
+                <p>
+                    Once you approve the initial proposal, confirm your booking
+                    with our team. We guide you through the documentation,
+                    agreement and project requirements to get your construction
+                    journey started smoothly.
+                </p>
+            </div>
+
+        </div>
+
+        <!-- STEP 3 -->
+        <div class="how-row">
+
+            <div class="how-media">
+                <img src="{% static 'images/w3.png' %}" alt="Design and Planning">
+            </div>
+
+            <div class="how-number">3</div>
+
+            <div class="how-content">
+                <h3>Design and Planning</h3>
+                <p>
+                    Collaborate with our highly skilled architects to design
+                    your home that reflects your personal style and functional
+                    needs. Our design process incorporates the latest technology
+                    to develop precise architectural plans, which are then handed
+                    over to our experienced Civil Engineers for Structural and
+                    MEP Drawings. Upon approval of these plans, our AI seamlessly
+                    schedules the project and transitions it to the construction phase.
+                </p>
+            </div>
+
+        </div>
+
+        <!-- STEP 4 -->
+        <div class="how-row reverse">
+
+            <div class="how-media">
+                <img src="{% static 'images/w4.png' %}" alt="Home Construction">
+            </div>
+
+            <div class="how-number">4</div>
+
+            <div class="how-content">
+                <h3>Home Construction</h3>
+                <p>
+                    Experience the construction of your dream home with our
+                    skilled team, utilizing state-of-the-art technology to
+                    ensure the highest standards of quality and safety.
+                    Benefit from continuous inspections with over 440+
+                    quality checks, and stay informed with regular updates
+                    through your real-time construction project dashboard.
+                </p>
+            </div>
+
+        </div>
+
+        <!-- STEP 5 -->
+        <div class="how-row">
+
+            <div class="how-media">
+                <img src="{% static 'images/w5.png' %}" alt="Move-in">
+            </div>
+
+            <div class="how-number">5</div>
+
+            <div class="how-content">
+                <h3>Move-in</h3>
+                <p>
+                    Move into your new home with a 10-year structural warranty.
+                    Our commitment to quality and customer satisfaction continues
+                    even after project completion. Post-construction, our
+                    experienced team is available for any service and maintenance
+                    needs. Additionally, you can opt for our advanced maintenance
+                    package to ensure long-term durability and peace of mind.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- WHAT OUR CLIENTS SAY -->
+<section class="testimonials-section" id="testimonials">
+
+    <div class="testimonials-header">
+        <h2>What Our Clients Say</h2>
+        <p>Trusted by industry leaders across the construction sector</p>
+    </div>
+
+    <div class="testimonial-slider">
+        <div class="testimonial-track" id="testimonialTrack">
+
+            <!-- CLIENT 1 -->
+            <div class="testimonial-card">
+                <div class="quote-icon">“</div>
+                <div class="testimonial-stars">★★★★★</div>
+                <p class="testimonial-text">
+                    "The real-time tracking feature was very helpful.
+                    We could monitor progress anytime. Highly recommended
+                    construction partner."
+                </p>
+                <div class="client-details">
+                    <img src="{% static 'images/h1.png' %}" alt="Karthik Iyer">
+                    <div class="client-info">
+                        <h3>Karthik Iyer</h3>
+                        <span>Residential Construction – Chennai</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CLIENT 2 -->
+            <div class="testimonial-card">
+                <div class="quote-icon">“</div>
+                <div class="testimonial-stars">★★★★★</div>
+                <p class="testimonial-text">
+                    "The pricing was transparent and there were no hidden
+                    charges. The project was completed on time and the
+                    finishing quality was excellent."
+                </p>
+                <div class="client-details">
+                    <img src="{% static 'images/h2.png' %}" alt="Priya Sharma">
+                    <div class="client-info">
+                        <h3>Priya Sharma</h3>
+                        <span>Villa Construction – Bangalore</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CLIENT 3 -->
+            <div class="testimonial-card">
+                <div class="quote-icon">“</div>
+                <div class="testimonial-stars">★★★★★</div>
+                <p class="testimonial-text">
+                    "Their team handled everything from design to approvals.
+                    Professional engineers and smooth execution made the
+                    entire process stress-free."
+                </p>
+                <div class="client-details">
+                    <img src="{% static 'images/h3.png' %}" alt="Arjun Mehta">
+                    <div class="client-info">
+                        <h3>Arjun Mehta</h3>
+                        <span>Commercial Office Space – Hyderabad</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CLIENT 4 -->
+            <div class="testimonial-card">
+                <div class="quote-icon">“</div>
+                <div class="testimonial-stars">★★★★★</div>
+                <p class="testimonial-text">
+                    "We are extremely happy with the construction quality
+                    and the professional support provided by the team
+                    throughout our project."
+                </p>
+                <div class="client-details">
+                    <img src="{% static 'images/h4.png' %}" alt="Nikhil Rao">
+                    <div class="client-info">
+                        <h3>Nikhil Rao</h3>
+                        <span>Residential Construction – Delhi</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="testimonial-controls">
+        <button id="testimonialPrev" aria-label="Previous review">&#10094;</button>
+        <div class="testimonial-dots" id="testimonialDots">
+            <span class="active"></span>
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+        <button id="testimonialNext" aria-label="Next review">&#10095;</button>
+    </div>
+
+    <div class="testimonial-stats">
+        <div class="stat-item">
+            <h3>500+</h3>
+            <p>Happy Clients</p>
+        </div>
+        <div class="stat-item">
+            <h3>1,200+</h3>
+            <p>Projects Completed</p>
+        </div>
+        <div class="stat-item">
+            <h3>98.5%</h3>
+            <p>Satisfaction Rate</p>
+        </div>
+        <div class="stat-item">
+            <h3>24/7</h3>
+            <p>Support Available</p>
+        </div>
+    </div>
+
+</section>
+<script src="{% static 'js/slider.js' %}"></script>
+
+<!-- OUR BANKING PARTNERS SECTION -->
+<section class="banking-section">
+
+    <div class="banking-header">
+        <h2>Our Banking Partners</h2>
+        <p>Helping customers get easy access of home construction loans</p>
+    </div>
+
+    <div class="banking-slider">
+
+        <div class="banking-track">
+
+            <!-- FIRST SET -->
+            <div class="banking-group">
+
+                <div class="bank-card">
+                    <img src="{% static 'images/bank1.png' %}" alt="Bajaj Finserv">
+                </div>
+
+                <div class="bank-card">
+                    <img src="{% static 'images/bank2.png' %}" alt="BASIC">
+                </div>
+
+                <div class="bank-card">
+                    <img src="{% static 'images/bank3.png' %}" alt="Godrej Housing Finance">
+                </div>
+
+                <div class="bank-card">
+                    <img src="{% static 'images/bank4.png' %}" alt="HDFC Home Loans">
+                </div>
+
+                <div class="bank-card">
+                    <img src="{% static 'images/bank5.png' %}" alt="Housing.com">
+                </div>
+
+                <div class="bank-card">
+                    <img src="{% static 'images/bank6.png' %}" alt="SBI Home Loans">
+                </div>
+
+            </div>
+
+            <!-- DUPLICATE SET FOR CONTINUOUS ANIMATION -->
+            <div class="banking-group" aria-hidden="true">
+
+                <div class="bank-card">
+                    <img src="{% static 'images/bank1.png' %}" alt="">
+                </div>
+
+                <div class="bank-card">
+                    <img src="{% static 'images/bank2.png' %}" alt="">
+                </div>
+
+                <div class="bank-card">
+                    <img src="{% static 'images/bank3.png' %}" alt="">
+                </div>
+
+                <div class="bank-card">
+                    <img src="{% static 'images/bank4.png' %}" alt="">
+                </div>
+
+                <div class="bank-card">
+                    <img src="{% static 'images/bank5.png' %}" alt="">
+                </div>
+
+                <div class="bank-card">
+                    <img src="{% static 'images/bank6.png' %}" alt="">
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- Call To Action Section -->
+<section class="cta-section">
+    <div class="cta-overlay"></div>
+
+    <div class="cta-content">
+        <h2>
+            Ready to Transform Your<br>
+            <span>Construction Project?</span>
+        </h2>
+
+        <p>
+            Join hundreds of successful projects built with premium materials,
+            expert guidance, and<br class="desktop-break">
+            unmatched reliability. Get started in minutes with our streamlined process.
+        </p>
+
+        <a href="#" class="cta-button">
+            Book Free Consultation
+            <span class="cta-arrow">›</span>
+        </a>
+
+        <div class="cta-features">
+            <span>🟡 ISO Certified</span>
+            <span>🟡 Quality Assured</span>
+            <span>🟡 Trusted Partner</span>
+        </div>
+    </div>
+</section>
+
+<!-- Banking Partners Section -->
+<section class="banking-partners">
+    <!-- Existing banking partners code -->
+
+<!-- FOOTER SECTION -->
+<footer class="main-footer">
+
+    <div class="footer-container">
+
+        <!-- Column 1: Logo and Description -->
+        <div class="footer-brand">
+
+            <img src="{% static 'images/bluepeak-logo.png' %}"
+                 alt="BluePeak Infra & Constructions"
+                 class="footer-logo">
+
+            <p>
+                Premium construction materials with guaranteed
+                quality, price protection, and 24/7 support for your
+                projects.
+            </p>
+
+        </div>
+
+        <!-- Column 2: Quick Links -->
+        <div class="footer-column">
+            <h3>Quick Links</h3>
+
+            <a href="#about">About</a>
+            <a href="#services">Services</a>
+            <a href="#projects">Projects</a>
+            <a href="#contact">Contact</a>
+        </div>
+
+        <!-- Column 3: Our Services -->
+        <div class="footer-column">
+            <h3>Our Services</h3>
+
+            <a href="#services">Residential Construction</a>
+            <a href="#services">Commercial Construction</a>
+            <a href="#services">Maintenance Services</a>
+            <a href="#services">Interior Planning & Designing</a>
+            <a href="#services">Renovation & Remodeling</a>
+            <a href="#services">Architectural Plans & Approvals</a>
+        </div>
+
+        <!-- Column 4: Contact Us -->
+        <div class="footer-column footer-contact" id="contact">
+            <h3>Contact Us</h3>
+
+            <div class="contact-item">
+                <span class="contact-icon">♧</span>
+                <p>
+                    123 Construction Ave, Building District,
+                    City 12345
+                </p>
+            </div>
+
+            <div class="contact-item">
+                <span class="contact-icon">♧</span>
+                <p>+91-1234567890</p>
+            </div>
+
+            <div class="contact-item">
+                <span class="contact-icon">✉</span>
+                <p>info@supportconstruction.com</p>
+            </div>
+        </div>
+
+    </div>
+
+</footer>
+<!-- END FOOTER -->
+
+<button id="alexToggle" class="chatbot-toggle" type="button" aria-label="Open Alex chatbot">
+    <img src="{% static 'images/chatbot.webp' %}" alt="Alex Chatbot">
+</button>
+
+<div id="alexWindow" class="alex-window" role="dialog" aria-label="Alex chatbot">
+    <div class="alex-header">
+        <img src="{% static 'images/chatbot.webp' %}" alt="Alex">
+        <div>
+            <h3>Alex - Chatbot</h3>
+            <span>Online. Replies instantly</span>
+        </div>
+        <select class="alex-language" aria-label="Chat language">
+            <option>Eng</option>
+            <option>Hindi</option>
+            <option>Tamil</option>
+        </select>
+        <button id="alexClose" class="alex-close" type="button" aria-label="Close chatbot">&times;</button>
+    </div>
+
+    <div class="alex-details" id="alexDetails">
+        <div class="alex-bot-message">
+            <img src="{% static 'images/chatbot.webp' %}" alt="Alex">
+            <p>Hi! I'm Alex, your BluePeak assistant. Let me grab a few details so I can help you better!</p>
+        </div>
+
+        <h3>Your Details</h3>
+        <label for="alexProject">Project Interested In</label>
+        <select id="alexProject">
+            <option value="">Select type</option>
+            <option value="Residential">Residential</option>
+            <option value="Commercial">Commercial</option>
+            <option value="Renovation">Renovation</option>
+            <option value="Interior">Interior</option>
+        </select>
+
+        <label for="alexLocation">Location</label>
+        <select id="alexLocation">
+            <option value="">Select location</option>
+            <option value="Chennai">Chennai</option>
+            <option value="Bangalore">Bangalore</option>
+            <option value="Hyderabad">Hyderabad</option>
+            <option value="Mumbai">Mumbai</option>
+            <option value="Delhi">Delhi</option>
+            <option value="NCR">NCR</option>
+            <option value="Other Cities">Other Cities</option>
+        </select>
+
+        <button id="alexStart" type="button">Start chat</button>
+        <p class="alex-note">Your details are secure and only used to assist you.</p>
+    </div>
+
+    <div id="alexConversation" class="alex-conversation">
+        <div id="alexMessages" class="alex-messages"></div>
+        <div class="alex-input-area">
+            <input type="text" id="alexInput" placeholder="Start chat">
+            <button id="alexSend" type="button" aria-label="Send message">&#10148;</button>
+        </div>
+        <p class="alex-note">Your details are secure and only used to assist you.</p>
+    </div>
+</div>
+
+<script src="{% static 'js/chatbot.js' %}"></script>
+
+
+</body>
+</html>

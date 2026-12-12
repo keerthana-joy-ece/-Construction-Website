@@ -1,0 +1,474 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Contact | BluePeak Infra & Constructions</title>
+
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+    <!-- Contact Page CSS -->
+    <link rel="stylesheet" href="{% static 'css/contact.css' %}">
+
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+
+        <div class="logo">
+            <img src="{% static 'images/bluepeak-logo.png' %}"
+                 alt="BluePeak Logo">
+        </div>
+
+        <nav>
+            <a href="{% url 'home' %}">Home</a>
+            <a href="{% url 'services' %}">Services</a>
+            <a href="{% url 'projects' %}">Projects</a>
+            <a href="{% url 'about' %}">About</a>
+            <a href="{% url 'contact' %}">Contact</a>
+        </nav>
+
+        <a href="#contact-form" class="consult-btn">
+            <span>Free Consultation</span>
+            <i>›</i>
+        </a>
+
+    </header>
+
+
+    <!-- CONTACT HERO SECTION -->
+    <section class="contact-hero"
+        style="--contact-bg: url('{% static 'images/hero2.png' %}')">
+
+        <div class="contact-hero-content">
+
+            <h1>Let's Build Something Great Together</h1>
+
+            <p>
+                Have a project in mind? Get in touch with BluePeak Infra &
+                Constructions today. Our experts are ready to guide you
+                from planning to completion.
+            </p>
+
+        </div>
+
+    </section>
+
+<!-- CONTACT DETAILS SECTION -->
+<section class="contact-details-section">
+
+    <div class="contact-details-container">
+
+        <!-- LEFT COLUMN -->
+        <div class="contact-info-column">
+
+            <h2 class="contact-info-heading">
+                We're here to <span>help,</span>
+                <br>
+                <span>anytime</span>
+            </h2>
+
+            <div class="contact-info-grid">
+
+                <!-- OFFICE ADDRESS -->
+                <div class="contact-info-card">
+
+                    <div class="contact-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/>
+                            <circle cx="12" cy="10" r="2.5"/>
+                        </svg>
+                    </div>
+
+                    <div class="contact-card-content">
+                        <h3>Office Address</h3>
+                        <p>
+                            BluePeak Infra &<br>
+                            Constructions<br>
+                            Chennai, Tamil Nadu, India
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <!-- PHONE NUMBER -->
+                <div class="contact-info-card">
+
+                    <div class="contact-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M22 16.92v3a2 2 0 0 1-2.18 2
+                            19.8 19.8 0 0 1-8.63-3.07
+                            19.5 19.5 0 0 1-6-6
+                            A19.8 19.8 0 0 1 2.12 4.2
+                            2 2 0 0 1 4.11 2h3
+                            a2 2 0 0 1 2 1.72
+                            c.12.96.35 1.9.7 2.79
+                            a2 2 0 0 1-.45 2.11L8.1 9.88
+                            a16 16 0 0 0 6 6l1.26-1.26
+                            a2 2 0 0 1 2.11-.45
+                            c.89.35 1.83.58 2.79.7
+                            A2 2 0 0 1 22 16.92Z"/>
+                        </svg>
+                    </div>
+
+                    <div class="contact-card-content">
+                        <h3>Phone Number</h3>
+                        <p>
+                            +1 (555) 123-4567<br>
+                            +1 (555) 987-6543
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <!-- EMAIL ADDRESS -->
+                <div class="contact-info-card">
+
+                    <div class="contact-icon">
+                        <svg viewBox="0 0 24 24">
+                            <rect x="2" y="4" width="20" height="16" rx="2"/>
+                            <path d="m22 6-10 7L2 6"/>
+                        </svg>
+                    </div>
+
+                    <div class="contact-card-content">
+                        <h3>Email Address</h3>
+                        <p>
+                            info@bluepeak.com<br>
+                            support@bluepeak.com
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <!-- BUSINESS HOURS -->
+                <div class="contact-info-card">
+
+                    <div class="contact-icon">
+                        <svg viewBox="0 0 24 24">
+                            <circle cx="12" cy="12" r="10"/>
+                            <path d="M12 6v6l4 2"/>
+                        </svg>
+                    </div>
+
+                    <div class="contact-card-content">
+                        <h3>Business Hours</h3>
+                        <p>
+                            Monday - Friday: 8:00 AM - 6:00 PM<br>
+                            Saturday: 9:00 AM-4:00 PM<br>
+                            Sunday: Closed
+                        </p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- RIGHT COLUMN: CONTACT FORM -->
+        <div class="contact-form-container" id="contact-form">
+            {% if messages %}
+                {% for message in messages %}
+                    <p class="form-message {{ message.tags }}">{{ message }}</p>
+                {% endfor %}
+            {% endif %}
+
+            <h2>Send Us a Message</h2>
+
+            <form method="POST" action="{% url 'contact' %}" class="contact-form">
+                {% csrf_token %}
+
+                <div class="contact-form-grid">
+
+                    <!-- NAME -->
+                    <div class="form-group">
+                        <label for="contact-name">Name</label>
+                        <input
+                            type="text"
+                            id="contact-name"
+                            name="name"
+                            placeholder="Name"
+                            required>
+                    </div>
+
+                    <!-- EMAIL -->
+                    <div class="form-group">
+                        <label for="contact-email">Email Address</label>
+                        <input
+                            type="email"
+                            id="contact-email"
+                            name="email"
+                            placeholder="Enter Email Address"
+                            required>
+                    </div>
+
+                    <!-- PHONE NUMBER -->
+                    <div class="form-group">
+                        <label for="contact-phone">Phone Number</label>
+
+                        <div class="phone-input-wrap">
+
+                            <span class="phone-country">
+                                <span class="india-flag">
+                                    <span></span>
+                                    <span></span>
+                                    <span></span>
+                                </span>
+                                <span>+91-</span>
+                            </span>
+
+                            <input
+                                type="tel"
+                                id="contact-phone"
+                                name="phone"
+                                placeholder="Phone Number"
+                                pattern="[0-9]{10}"
+                                maxlength="10"
+                                required>
+                        </div>
+                    </div>
+
+                    <!-- PROJECT TYPE -->
+                    <div class="form-group">
+                        <label for="project-type">Project Type</label>
+
+                        <select id="project-type"
+                                name="project_type"
+                                required>
+                            <option value="">Select type</option>
+                            <option value="Residential">Residential</option>
+                            <option value="Commercial">Commercial</option>
+                            <option value="Renovation">Renovation</option>
+                            <option value="Interior">Interior</option>
+                        </select>
+                    </div>
+
+                    <!-- LOCATION -->
+                    <div class="form-group location-field">
+                        <label for="contact-location">Location</label>
+
+                        <select id="contact-location"
+                                name="location"
+                                required>
+                            <option value="">Select location</option>
+        <option value="Chennai">Chennai</option>
+        <option value="Bangalore">Bangalore</option>
+        <option value="Hyderabad">Hyderabad</option>
+        <option value="Mumbai">Mumbai</option>
+        <option value="Delhi NCR">Delhi NCR</option>
+        <option value="Other Cities">Other Cities</option>
+                        </select>
+                    </div>
+
+                    <!-- MESSAGE -->
+                    <div class="form-group message-field">
+                        <label for="contact-message">Message</label>
+
+                        <textarea
+                            id="contact-message"
+                            name="message"
+                            required></textarea>
+                    </div>
+
+                </div>
+
+                <!-- SEND MESSAGE BUTTON -->
+                <button type="submit" class="contact-submit-btn">
+
+                    <span class="contact-btn-text">
+                        Send Message
+                    </span>
+
+                    <span class="contact-btn-arrow">
+                        ›
+                    </span>
+
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+</section>
+
+<!-- LOCATION MAP SECTION -->
+<section class="contact-map-section">
+
+    <div class="contact-map-container">
+
+        <iframe
+            src="https://maps.google.com/maps?ll=13.0827,80.2707&z=12&output=embed"
+            width="100%"
+            height="100%"
+            style="border:0;"
+            loading="lazy"
+            title="BluePeak Chennai Office Location">
+        </iframe>
+
+        <div class="map-location-card">
+
+            <div>
+                <h3>India</h3>
+                <p>Chennai, Tamil Nadu</p>
+            </div>
+
+            <a
+                href="https://www.google.com/maps/search/?api=1&query=Chennai+Tamil+Nadu"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="map-direction-icon"
+                aria-label="Get directions">
+                ➜
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- CTA SECTION -->
+<section class="cta-section"
+    style="--cta-bg: url('{% static 'images/hero2.png' %}')">
+
+    <div class="cta-overlay"></div>
+
+    <div class="cta-content">
+
+        <h2>Ready to Start Your Construction Journey?</h2>
+
+        <p>
+            Book a free technical consultation and get a transparent
+            cost estimate for your project.
+        </p>
+
+        <a href="#contact-form" class="cta-button">
+            <span class="cta-button-text">
+                Book Free Consultation Today
+            </span>
+            <span class="cta-arrow">›</span>
+        </a>
+
+    </div>
+
+    <div class="cta-bottom-wave"></div>
+
+</section>
+
+
+<!-- WHITE GAP BETWEEN CTA AND FOOTER -->
+<div class="footer-gap"></div>
+
+
+<!-- FOOTER SECTION -->
+<footer class="main-footer">
+
+    <div class="footer-container">
+
+        <!-- COLUMN 1: LOGO AND DESCRIPTION -->
+        <div class="footer-brand">
+
+            <img
+                src="{% static 'images/bluepeak-logo.png' %}"
+                alt="Blue Peak Infra and Constructions"
+                class="footer-logo">
+
+            <p>
+                Premium construction materials with guaranteed
+                quality, price protection, and 24/7 support
+                for your projects.
+            </p>
+
+        </div>
+
+
+        <!-- COLUMN 2: QUICK LINKS -->
+        <div class="footer-column">
+
+            <h3>Quick Links</h3>
+
+            <a href="#about">About</a>
+            <a href="#services">Services</a>
+            <a href="#projects">Projects</a>
+            <a href="#contact">Contact</a>
+
+        </div>
+
+
+        <!-- COLUMN 3: OUR SERVICES -->
+        <div class="footer-column">
+
+            <h3>Our Services</h3>
+
+            <a href="#services">Residential Construction</a>
+            <a href="#services">Commercial Construction</a>
+            <a href="#services">Maintenance Services</a>
+            <a href="#services">Interior Planning &amp; Designing</a>
+            <a href="#services">Renovation &amp; Remodeling</a>
+            <a href="#services">Architectural Plans &amp; Approvals</a>
+
+        </div>
+
+
+        <!-- COLUMN 4: CONTACT US -->
+        <div class="footer-column footer-contact">
+
+            <h3>Contact Us</h3>
+
+            <!-- LOCATION ICON -->
+            <p>
+                <span class="footer-icon">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/>
+                        <circle cx="12" cy="10" r="2.5"/>
+                    </svg>
+                </span>
+
+                <span>
+                    123 Construction Ave, Building District,<br>
+                    City 12345
+                </span>
+            </p>
+
+
+            <!-- PHONE ICON -->
+            <p>
+                <span class="footer-icon">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.2 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.35 1.9.7 2.79a2 2 0 0 1-.45 2.11L8.1 9.88a16 16 0 0 0 6 6l1.26-1.26a2 2 0 0 1 2.11-.45c.89.35 1.83.58 2.79.7A2 2 0 0 1 22 16.92Z"/>
+                    </svg>
+                </span>
+
+                <span>+91-1234567890</span>
+            </p>
+
+
+            <!-- EMAIL ICON -->
+            <p>
+                <span class="footer-icon">
+                    <svg viewBox="0 0 24 24">
+                        <rect x="2" y="4" width="20" height="16" rx="2"/>
+                        <path d="m22 6-10 7L2 6"/>
+                    </svg>
+                </span>
+
+                <span>info@supportconstruction.com</span>
+            </p>
+
+        </div>
+
+    </div>
+
+</footer>
