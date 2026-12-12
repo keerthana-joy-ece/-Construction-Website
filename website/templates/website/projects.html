@@ -1,0 +1,276 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Projects | BluePeak Infra & Constructions</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="stylesheet" href="{% static 'css/projects.css' %}">
+</head>
+
+<body>
+
+    <!-- NAVBAR - reused from index.html -->
+    <header class="navbar">
+
+        <div class="logo">
+            <img src="{% static 'images/bluepeak-logo.png' %}"
+                 alt="Blue Peak Infra & Constructions">
+        </div>
+
+        <nav>
+            <a href="{% url 'home' %}">Home</a>
+            <a href="{% url 'services' %}">Services</a>
+            <a href="{% url 'projects' %}" class="active">Projects</a>
+            <a href="{% url 'about' %}">About</a>
+            <a href="{% url 'contact' %}">Contact</a>
+        </nav>
+
+        <a href="{% url 'home' %}#consultation" class="consult-btn">
+            <span>Free Consultation</span>
+            <i>›</i>
+        </a>
+
+    </header>
+
+
+    <!-- PROJECTS HERO -->
+    <section class="projects-hero"
+        style="background-image:
+        linear-gradient(rgba(10, 20, 40, 0.58), rgba(10, 20, 40, 0.58)),
+        url(&quot;{% static 'images/hero2.png' %}&quot;);">
+
+        <div class="projects-hero-content">
+
+            <h1>Building Landmarks. Delivering Excellence.</h1>
+
+            <p>
+                At BluePeak Infra & Constructions, every project reflects our
+                commitment to quality, transparency, and timely delivery.
+                Explore our completed and ongoing projects across residential
+                and commercial sectors.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- PROJECT CATEGORY FILTERS -->
+    <section class="project-filters">
+
+        <button class="filter-btn active" data-filter="all">All</button>
+
+        <button class="filter-btn" data-filter="residential">
+            Residential
+        </button>
+
+        <button class="filter-btn" data-filter="commercial">
+            Commercial
+        </button>
+
+        <button class="filter-btn" data-filter="interior">
+            Interior
+        </button>
+
+        <button class="filter-btn" data-filter="renovation">
+            Renovation
+        </button>
+
+    </section>
+
+{% load static %}
+
+
+
+<!-- PROJECT CARDS -->
+<section class="projects-grid">
+
+    <!-- PROJECT 1 -->
+    <div class="project-card" data-category="residential">
+        <img src="{% static 'images/pr1.jpg' %}" alt="Lakeview Villa">
+        <div class="project-info">
+            <h3>Lakeview Villa – Chennai</h3>
+            <p>Chennai | 3,200 Sq.ft</p>
+            <a href="#">View Project →</a>
+        </div>
+    </div>
+
+    <!-- PROJECT 2 -->
+    <div class="project-card" data-category="commercial">
+        <img src="{% static 'images/pr2.jpg' %}" alt="Metro Business Hub">
+        <div class="project-info">
+            <h3>Metro Business Hub- Bangalore</h3>
+            <p>Bangalore | 12,000 Sq.ft</p>
+            <a href="#">View Project →</a>
+        </div>
+    </div>
+
+    <!-- PROJECT 3 -->
+    <div class="project-card" data-category="residential">
+        <img src="{% static 'images/pr3.jpg' %}" alt="Green Meadows Residence">
+        <div class="project-info">
+            <h3>Green Meadows Residence</h3>
+            <p>Coimbatore | 2,400 Sq.ft</p>
+            <a href="#">View Project →</a>
+        </div>
+    </div>
+
+    <!-- PROJECT 4 -->
+    <div class="project-card" data-category="commercial">
+        <img src="{% static 'images/pr4.jpg' %}" alt="Skyline Retail Plaza">
+        <div class="project-info">
+            <h3>Skyline Retail Plaza</h3>
+            <p>Hyderabad | 8,500 Sq.ft</p>
+            <a href="#">View Project →</a>
+        </div>
+    </div>
+
+    <!-- PROJECT 5 -->
+    <div class="project-card" data-category="renovation">
+        <img src="{% static 'images/pr5.jpg' %}" alt="Heritage Home Renovation">
+        <div class="project-info">
+            <h3>Heritage Home Renovation</h3>
+            <p>Chennai | 1,800 Sq.ft</p>
+            <a href="#">View Project →</a>
+        </div>
+    </div>
+
+    <!-- PROJECT 6 -->
+    <div class="project-card" data-category="residential">
+        <img src="{% static 'images/pr6.jpg' %}" alt="Palm Grove Apartments">
+        <div class="project-info">
+            <h3>Palm Grove Apartments</h3>
+            <p>Trichy | 15,000 Sq.ft</p>
+            <a href="#">View Project →</a>
+        </div>
+    </div>
+
+</section>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const filterButtons = document.querySelectorAll(".filter-btn");
+    const projectCards = document.querySelectorAll(".project-card");
+
+    filterButtons.forEach(button => {
+
+        button.addEventListener("click", function () {
+
+            const filter = this.dataset.filter;
+
+            filterButtons.forEach(btn => {
+                btn.classList.remove("active");
+            });
+
+            this.classList.add("active");
+
+            projectCards.forEach(card => {
+
+                const category = card.dataset.category;
+
+                if (filter === "all" || category === filter) {
+                    card.style.display = "block";
+                } else {
+                    card.style.display = "none";
+                }
+
+            });
+
+        });
+
+    });
+
+});
+</script>
+
+<!-- PROJECT CTA BANNER -->
+
+<section class="project-cta-banner">
+
+    <div class="project-cta-content">
+
+        <h2>Ready to Build with Confidence?</h2>
+
+        <p>
+            Partner with BluePeak Infra & Constructions and experience
+            structured planning, quality execution, and timely delivery.
+        </p>
+
+        <a href="/contact/" class="project-cta-button">
+            <span>Book Free Consultation Today</span>
+            <span class="cta-arrow">›</span>
+        </a>
+
+        <div class="project-trust-items">
+            <span><i></i> ISO Certified</span>
+            <span><i></i> Quality Assured</span>
+            <span><i></i> Trusted Partner</span>
+        </div>
+
+    </div>
+
+    <div class="project-cta-wave"></div>
+
+</section>
+
+<!-- FOOTER SECTION -->
+
+<footer class="main-footer">
+
+    <div class="footer-container">
+
+        <!-- LOGO AND DESCRIPTION -->
+        <div class="footer-brand">
+<img src="{% static 'images/bluepeak-logo.png' %}" alt="BluePeak">
+            <p>
+                Premium construction materials with guaranteed
+                quality, price protection, and 24/7 support for
+                your projects.
+            </p>
+        </div>
+
+        <!-- QUICK LINKS -->
+        <div class="footer-column">
+            <h3>Quick Links</h3>
+            <a href="/about/">About</a>
+            <a href="/services/">Services</a>
+            <a href="/projects/">Projects</a>
+            <a href="/contact/">Contact</a>
+        </div>
+
+        <!-- SERVICES -->
+        <div class="footer-column">
+            <h3>Our Services</h3>
+            <a href="#">Residential Construction</a>
+            <a href="#">Commercial Construction</a>
+            <a href="#">Maintenance Services</a>
+            <a href="#">Interior Planning & Designing</a>
+            <a href="#">Renovation & Remodeling</a>
+            <a href="#">Architectural Plans & Approvals</a>
+        </div>
+
+        <!-- CONTACT -->
+        <div class="footer-column footer-contact">
+            <h3>Contact Us</h3>
+
+            <p>📍 123 Construction Ave, Building District,
+                City 12345</p>
+
+            <p>📞 +91-1234567890</p>
+
+            <p>✉ info@supportconstruction.com</p>
+        </div>
+
+    </div>
+
+</footer>
+
+</body>
+</html>

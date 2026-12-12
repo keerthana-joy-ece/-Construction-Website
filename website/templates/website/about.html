@@ -1,0 +1,407 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>About Us | BluePeak Infra & Constructions</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="{% static 'css/about.css' %}">
+</head>
+
+<body>
+
+    <!-- NAVIGATION BAR -->
+    <header class="navbar">
+
+        <div class="logo">
+            <img src="{% static 'images/bluepeak-logo.png' %}"
+                 alt="BluePeak Logo">
+        </div>
+
+        <nav>
+            <a href="{% url 'home' %}">Home</a>
+            <a href="{% url 'services' %}">Services</a>
+            <a href="{% url 'projects' %}">Projects</a>
+                 <a href="{% url 'about' %}">About</a>
+            <a href="{% url 'contact' %}">Contact</a>
+        </nav>
+
+        <a href="#consultation" class="consult-btn">
+            <span>Free Consultation</span>
+            <i>›</i>
+        </a>
+
+    </header>
+
+
+    <!-- ABOUT HERO SECTION -->
+    <section class="about-hero">
+
+        <div class="about-hero-content">
+
+            <h1>Building Landmarks. Delivering Excellence.</h1>
+
+            <p>
+                At BluePeak Infra & Constructions, every project reflects
+                our commitment to quality, transparency, and timely
+                delivery. Explore our completed and ongoing projects
+                across residential and commercial sectors.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- STATISTICS CARDS -->
+    <section class="about-stats">
+
+        <div class="about-stats-container">
+
+            <div class="about-stat-card">
+                <div class="about-stat-content">
+                    <h2>500+</h2>
+                    <p>Happy Clients</p>
+                </div>
+            </div>
+
+            <div class="about-stat-card">
+                <div class="about-stat-content">
+                    <h2>1,200+</h2>
+                    <p>Projects Completed</p>
+                </div>
+            </div>
+
+            <div class="about-stat-card">
+                <div class="about-stat-content">
+                    <h2>98.5%</h2>
+                    <p>Satisfaction Rate</p>
+                </div>
+            </div>
+
+            <div class="about-stat-card">
+                <div class="about-stat-content">
+                    <h2>24/7</h2>
+                    <p>Support Available</p>
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+<!-- OUR STORY SECTION -->
+
+<section class="our-story-section">
+
+    <div class="our-story-container">
+
+        <!-- LEFT CONTENT -->
+        <div class="our-story-content">
+
+            <h2>Our Story</h2>
+
+            <p>
+                BluePeak Infra & Constructions was founded with a clear
+                mission — to bring transparency, quality, and reliability
+                into the construction industry. What began as a small team
+                of dedicated engineers and designers has grown into a
+                trusted partner for residential and commercial projects,
+                delivering structured planning, transparent pricing, and
+                strict quality control at every stage. Over the years, we
+                have successfully completed hundreds of projects,
+                introduced advanced 3D design and VR walkthrough
+                experiences, and built long-lasting relationships based
+                on trust and performance. At BluePeak, we don’t just
+                construct buildings — we create strong foundations for
+                dreams, businesses, and future generations.
+            </p>
+
+        </div>
+
+
+        <!-- MIDDLE CONSTRUCTION IMAGE -->
+        <div class="our-story-main-image">
+
+            <img src="{% static 'images/our-team.png' %}"
+                 alt="BluePeak construction professionals">
+
+        </div>
+
+
+        <!-- RIGHT OFFICE IMAGE -->
+        <div class="our-story-side-image">
+
+            <img src="{% static 'images/office-meeting.png' %}"
+                 alt="Architecture team discussing a project">
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- MISSION & VISION SECTION -->
+
+<!-- MISSION & VISION SECTION -->
+
+<section class="mission-vision-section">
+
+    <div class="mission-vision-container">
+
+        <!-- MISSION CARD -->
+        <div class="mission-card">
+
+            <img src="{% static 'images/mission.png' %}"
+                 alt="Mission"
+                 class="value-icon">
+
+            <h2>Mission</h2>
+
+            <p>
+                To deliver high-quality residential and commercial
+                construction services with transparency, precision,
+                and timely execution. We are committed to maintaining
+                strict quality standards, fair pricing, and structured
+                project management to ensure complete customer
+                satisfaction at every stage.
+            </p>
+
+        </div>
+
+        <!-- VISION CARD -->
+        <div class="vision-card">
+
+            <img src="{% static 'images/vision.jpg' %}"
+                 alt="Vision"
+                 class="value-icon">
+
+            <h2>Vision</h2>
+
+            <p>
+                To become a trusted and leading construction brand
+                known for innovation, reliability, and excellence
+                in engineering — building spaces that stand strong,
+                inspire confidence, and create lasting value
+                for generations.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- OUR CORE VALUES SECTION -->
+
+<section class="core-values-section">
+
+    <h2>Our Core Values</h2>
+
+    <div class="core-values-container">
+
+        <div class="value-card">
+            <img src="{% static 'images/integrity.png' %}" alt="Integrity">
+            <h3>Integrity</h3>
+            <p>
+                We maintain complete transparency in pricing,
+                communication, and project execution to build
+                lasting trust.
+            </p>
+        </div>
+
+        <div class="value-card">
+            <img src="{% static 'images/quality.png' %}" alt="Quality">
+            <h3>Quality</h3>
+            <p>
+                Strict quality checks and premium materials
+                ensure every structure is strong, safe,
+                and durable.
+            </p>
+        </div>
+
+        <div class="value-card">
+            <img src="{% static 'images/commitment.png' %}" alt="Commitment">
+            <h3>Commitment</h3>
+            <p>
+                We are dedicated to delivering projects on time
+                while maintaining the highest construction standards.
+            </p>
+        </div>
+
+        <div class="value-card">
+            <img src="{% static 'images/customer-focus.png' %}" alt="Customer Focus">
+            <h3>Customer Focus</h3>
+            <p>
+                We design and build every project around our
+                client's vision, needs, and long-term satisfaction.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- Meet Our Team Section -->
+
+<!-- MEET OUR TEAM SECTION -->
+<section class="team-section">
+
+    <div class="team-heading">
+        <h2>Meet Our Team</h2>
+        <p>Experienced professionals dedicated to your success</p>
+    </div>
+
+    <div class="team-container">
+
+        <div class="team-card">
+            <div class="team-image-wrapper">
+                <img src="{% static 'images/robert-anderson.jpg' %}"
+                     alt="Robert Anderson">
+            </div>
+            <h3>Robert Anderson</h3>
+            <p>Chief Executive Officer</p>
+        </div>
+
+        <div class="team-card">
+            <div class="team-image-wrapper">
+                <img src="{% static 'images/jennifer-martinez.jpg' %}"
+                     alt="Jennifer Martinez">
+            </div>
+            <h3>Jennifer Martinez</h3>
+            <p>Head of Design</p>
+        </div>
+
+        <div class="team-card">
+            <div class="team-image-wrapper">
+                <img src="{% static 'images/michael-thompson.jpg' %}"
+                     alt="Michael Thompson">
+            </div>
+            <h3>Michael Thompson</h3>
+            <p>Project Manager</p>
+        </div>
+
+        <div class="team-card">
+            <div class="team-image-wrapper">
+                <img src="{% static 'images/sarah-williams.jpg' %}"
+                     alt="Sarah Williams">
+            </div>
+            <h3>Sarah Williams</h3>
+            <p>Head of Design</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- JOIN OUR GROWING FAMILY SECTION -->
+
+<section class="join-family-section">
+
+    <div class="join-family-content">
+
+        <h2>Join Our Growing Family</h2>
+
+        <p>Be part of a team that's building the future of construction</p>
+
+        <a href="{% url 'contact' %}" class="join-family-btn">
+            <span>Book Free Consultation Today</span>
+            <i>›</i>
+        </a>
+
+        <div class="join-family-features">
+            <span><b></b> ISO Certified</span>
+            <span><b></b> Quality Assured</span>
+            <span><b></b> Trusted Partner</span>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- FOOTER SECTION -->
+
+<footer class="main-footer">
+
+    <div class="footer-container">
+
+        <!-- LOGO AND DESCRIPTION -->
+        <div class="footer-brand">
+
+            <img src="{% static 'images/bluepeak-logo.png' %}"
+                 alt="BluePeak Infra and Constructions Logo">
+
+            <p>
+                Premium construction materials with guaranteed
+                quality, price protection, and 24/7 support for your
+                projects.
+            </p>
+
+        </div>
+
+
+        <!-- QUICK LINKS -->
+        <div class="footer-column">
+
+            <h3>Quick Links</h3>
+
+            <a href="{% url 'about' %}">About</a>
+            <a href="{% url 'services' %}">Services</a>
+            <a href="{% url 'projects' %}">Projects</a>
+            <a href="{% url 'contact' %}">Contact</a>
+
+        </div>
+
+
+        <!-- OUR SERVICES -->
+        <div class="footer-column">
+
+            <h3>Our Services</h3>
+
+            <a href="{% url 'services' %}">Residential Construction</a>
+            <a href="{% url 'services' %}">Commercial Construction</a>
+            <a href="{% url 'services' %}">Maintenance Services</a>
+            <a href="{% url 'services' %}">Interior Planning & Designing</a>
+            <a href="{% url 'services' %}">Renovation & Remodeling</a>
+            <a href="{% url 'services' %}">Architectural Plans & Approvals</a>
+
+        </div>
+
+
+        <!-- CONTACT DETAILS -->
+       <div class="footer-contact">
+    <h3>Contact Us</h3>
+
+    <div class="contact-item">
+        <i class="bi bi-geo-alt"></i>
+        <span>123 Construction Ave, Building District, City 12345</span>
+    </div>
+
+    <div class="contact-item">
+        <i class="bi bi-telephone"></i>
+        <span>+91-1234567890</span>
+    </div>
+
+    <div class="contact-item">
+        <i class="bi bi-envelope"></i>
+        <span>info@supportconstruction.com</span>
+    </div>
+</div>
+
+    </div>
+
+    
+
+</footer>
+
+</body>
+</html>

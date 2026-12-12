@@ -1,0 +1,139 @@
+{% load static %}
+<!-- ALEX CHATBOT ICON -->
+<button id="alexToggle" class="chatbot-toggle" type="button">
+    <img src="{% static 'images/chatbot.webp' %}" alt="Alex Chatbot">
+</button>
+
+<!-- CHATBOT WINDOW -->
+<div id="alexWindow" class="alex-window">
+
+    <div class="alex-header">
+        <img src="{% static 'images/chatbot.webp' %}" alt="Alex">
+
+        <div>
+            <h3>Alex - Chatbot</h3>
+            <span>Online. Replies instantly</span>
+        </div>
+
+        <button id="alexClose" type="button">×</button>
+    </div>
+
+    <!-- FIRST SCREEN -->
+    <div id="alexDetails" class="alex-details">
+
+        <div class="alex-bot-message">
+            <img src="{% static 'images/chatbot.webp' %}" alt="Alex">
+            <p>
+                Hi! I'm Alex, your BluePeak assistant.
+                Let me grab a few details so I can help you better!
+            </p>
+        </div>
+
+        <h3>Your Details</h3>
+
+        <label>Project Interested In</label>
+        <select id="alexProject">
+            <option value="">Select type</option>
+            <option>Residential</option>
+            <option>Commercial</option>
+            <option>Renovation</option>
+            <option>Interior</option>
+        </select>
+
+        <label>Location</label>
+        <select id="alexLocation">
+            <option value="">Select location</option>
+            <option>Chennai</option>
+            <option>Bangalore</option>
+            <option>Hyderabad</option>
+            <option>Mumbai</option>
+            <option>Delhi</option>
+            <option>NCR</option>
+            <option>Other Cities</option>
+        </select>
+
+        <button id="alexStart" type="button">Start chat</button>
+
+        <p class="alex-note">
+            Your details are secure and only used to assist you.
+        </p>
+    </div>
+
+    <!-- SECOND SCREEN -->
+    <div id="alexConversation" class="alex-conversation">
+
+        <div id="alexMessages" class="alex-messages"></div>
+
+        <div class="alex-input-area">
+            <input type="text" id="alexInput" placeholder="Start chat">
+            <button id="alexSend" type="button">➤</button>
+        </div>
+
+        <p class="alex-note">
+            Your details are secure and only used to assist you.
+        </p>
+
+    </div>
+</div>
+
+<script src="{% static 'js/chatbot.js' %}"></script>
+
+
+<form method="POST" action="{% url 'book_consultation' %}" class="expert-form">
+
+    {% csrf_token %}
+
+    <!-- NAME -->
+    <input
+        type="text"
+        name="name"
+        placeholder="Enter your name"
+        required
+    >
+
+    <!-- PHONE -->
+    <div class="expert-phone">
+        <span class="india-flag">🇮🇳</span>
+        <span>+91-</span>
+        <input
+            type="tel"
+            name="phone"
+            placeholder="1234567890"
+            pattern="[0-9]{10}"
+            maxlength="10"
+            required
+        >
+    </div>
+
+    <!-- PROJECT TYPE -->
+    <label for="project_type">Project Type</label>
+
+    <select name="project_type" id="project_type" required>
+        <option value="Residential">Residential</option>
+        <option value="Commercial">Commercial</option>
+        <option value="Renovation">Renovation</option>
+        <option value="Interior">Interior</option>
+    </select>
+
+    <!-- LOCATION -->
+    <label for="location">Location</label>
+
+    <select name="location" id="location" required>
+        <option value="Chennai">Chennai</option>
+        <option value="Bangalore">Bangalore</option>
+        <option value="Hyderabad">Hyderabad</option>
+        <option value="Mumbai">Mumbai</option>
+        <option value="Delhi NCR">Delhi NCR</option>
+        <option value="Other Cities">Other Cities</option>
+    </select>
+
+    <!-- BOOKING BUTTON -->
+    <button type="submit" class="expert-submit-btn">
+        <span>Book Free Consultation</span>
+        <span class="expert-arrow">›</span>
+    </button>
+
+</form>
+
+</body>
+</html>
